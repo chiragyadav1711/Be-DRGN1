@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Be DRGN | Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <a href="#" class="logo" aria-label="Be DRGN home">
+        <img src="logo.png" alt="Be DRGN">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="status"><span class="dot" aria-hidden="true"></span>Launching soon</div>
+    </header>
+
+    <main class="hero">
+      <h1 class="title">Coming Soon</h1>
+      <p class="lead">Something bold is on the way. Leave your email and be the first to know when we launch.</p>
+
+      <form class="signup" id="signup" novalidate>
+        <div class="field">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="Please enter your email address" required>
+          <button type="submit">Notify Me</button>
+        </div>
+        <p class="hint" id="hint">Notify me when we launch</p>
+      </form>
+
+      <div class="thanks" id="thanks" role="status" hidden>
+        <strong>You're on the list.</strong>
+        <span>We'll email you the moment Be DRGN goes live.</span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <a href="#">Privacy Policy</a>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Facebook</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    var form = document.getElementById('signup');
+    var thanks = document.getElementById('thanks');
+    var hint = document.getElementById('hint');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('email');
+      if (!email.checkValidity() || !email.value.trim()) {
+        hint.textContent = 'Please enter a valid email address.';
+        email.focus();
+        return;
+      }
+      // TODO: send email.value to your mailing list / backend here.
+      form.hidden = true;
+      thanks.hidden = false;
+    });
+  </script>
+</body>
+</html>

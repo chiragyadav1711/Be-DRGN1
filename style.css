@@ -1,0 +1,187 @@
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --soft: #d4d4d4;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --red: #d9141e;
+  --red-dark: #b90f18;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--muted); text-decoration: none; transition: color .15s; }
+a:hover { color: var(--text); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.logo { display: flex; align-items: center; }
+.logo img { height: 36px; width: auto; display: block; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0f0f0f;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--soft);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+
+/* Hero */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+  padding: 64px 0;
+}
+
+.title {
+  margin: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(56px, 10vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #ffffff 0%, #ff7a6b 48%, #e3101c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.lead {
+  margin: 0;
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+/* Signup */
+.signup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  width: 100%;
+  max-width: 520px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.field input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.field input::placeholder { color: #8c8c8c; opacity: 1; }
+.field input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.field button {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.field button:hover { background: var(--red-dark); }
+.field button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.thanks[hidden], .signup[hidden] { display: none; }
+.thanks strong { font-size: 18px; font-weight: 600; }
+.thanks span { font-size: 14px; color: var(--muted); }
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 14px;
+}
+.social { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 640px) {
+  .page { padding: 24px 20px; }
+  .header { justify-content: center; }
+  .footer { justify-content: center; text-align: center; }
+}
